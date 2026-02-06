@@ -10,7 +10,7 @@ import java.util.Set;
 
 
 @Entity
-@Table(name = "ratingcredito")
+@Table(name = "RatingCredito")
 public class RatingCredito {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

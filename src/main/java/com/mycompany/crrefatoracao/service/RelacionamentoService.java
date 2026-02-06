@@ -5,6 +5,7 @@ import com.mycompany.crrefatoracao.DTO.resposta.EmpresaRespostaDTO;
 import com.mycompany.crrefatoracao.DTO.resposta.SocioDTO;
 import com.mycompany.crrefatoracao.entidade.Empresa;
 import com.mycompany.crrefatoracao.entidade.Investimento;
+import com.mycompany.crrefatoracao.entidade.ProdutosServicos;
 import com.mycompany.crrefatoracao.entidade.RatingCredito;
 import com.mycompany.crrefatoracao.entidade.Socio;
 import com.mycompany.crrefatoracao.entidade.Usuario;
@@ -25,7 +26,8 @@ public class RelacionamentoService {
     private ProdutoServicosDAO produtoServicosDAO;
     private InvestimentoDAO investimentoDAO;
 
-    public RelacionamentoService(EmpresaDAO empresaDAO, UsuarioDAO usuarioDAO, RatingCreditoDAO ratingCreditoDAO, ProdutoServicosDAO produtoServicosDAO, InvestimentoDAO investimentoDAO) {
+    public RelacionamentoService(EmpresaDAO empresaDAO, UsuarioDAO usuarioDAO, RatingCreditoDAO ratingCreditoDAO,
+            ProdutoServicosDAO produtoServicosDAO, InvestimentoDAO investimentoDAO) {
         this.empresaDAO = empresaDAO;
         this.usuarioDAO = usuarioDAO;
         this.ratingCreditoDAO = ratingCreditoDAO;
@@ -39,8 +41,8 @@ public class RelacionamentoService {
         List<RatingCredito> listaRatingCredito = ratingCreditoDAO.listarTodos();
 
         Empresa novoCadastro = new Empresa(
-                cadastroDTO.getNomeEmpresa(), cadastroDTO.getCnpj(), cadastroDTO.getConta(), cadastroDTO.getTelefone(), cadastroDTO.getEmail()
-        );
+                cadastroDTO.getNomeEmpresa(), cadastroDTO.getCnpj(), cadastroDTO.getConta(), cadastroDTO.getTelefone(),
+                cadastroDTO.getEmail());
 
         novoCadastro.setUsuario(usuario);
 
@@ -59,8 +61,15 @@ public class RelacionamentoService {
         listaRatingCredito.stream()
                 .filter(rc -> rc.getRatingCredito().equals(cadastroDTO.getRatingCredito()))
                 .findFirst()
-                .ifPresent(novoCadastro::setRatingCredito
-                );
+                .ifPresent(novoCadastro::setRatingCredito);
+
+        List<ProdutosServicos> listaProdutoServicos = produtoServicosDAO.listarTodos();
+        cadastroDTO.getProdutosServicosSelecionados().forEach(nomeProdutoServico -> {
+            listaProdutoServicos.stream()
+                    .filter(ps -> ps.getProduto_servico().equals(nomeProdutoServico))
+                    .findFirst()
+                    .ifPresent(novoCadastro.getProdutosServicos()::add);
+        });
 
         empresaDAO.cadastrar(novoCadastro);
     }

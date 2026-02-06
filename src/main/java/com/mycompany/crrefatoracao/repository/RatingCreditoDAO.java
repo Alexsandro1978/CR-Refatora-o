@@ -66,12 +66,12 @@ public class RatingCreditoDAO {
         }
     }
 
-    public RatingCredito listarID(long idRentingCredito) {
+    public RatingCredito listarID(long idRantingCredito) {
 
         try {
             eManager = JPAUtil.getEntityManager();
 
-            RatingCredito rc = eManager.find(RatingCredito.class, idRentingCredito);
+            RatingCredito rc = eManager.find(RatingCredito.class, idRantingCredito);
             return rc;
 
         } catch (NullPointerException e) {

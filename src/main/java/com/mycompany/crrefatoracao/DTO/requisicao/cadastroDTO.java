@@ -14,12 +14,14 @@ public class cadastroDTO {
     private String socio2;
     private String cnpj2;
     private List<String> investimentosSelecionados;
-    private String produtoSelecionado;
+    private List<String> produtosServicosSelecionados;
     private String ratingCredito;
     private boolean temChequeEspecial;
     private Long usuario;
 
-    public cadastroDTO(String nomeEmpresa, String cnpj, String conta, String telefone, String email, String socio1, String cnpj1, String socio2, String cnpj2, List<String> investimentosSelecionados, String produtoSelecionado, String ratingCredito, boolean temChequeEspecial, Long usuario) {
+    public cadastroDTO(String nomeEmpresa, String cnpj, String conta, String telefone, String email, String socio1,
+            String cnpj1, String socio2, String cnpj2, List<String> investimentosSelecionados,
+            List<String> produtosServicosSelecionados, String ratingCredito, boolean temChequeEspecial, Long usuario) {
         this.nomeEmpresa = nomeEmpresa;
         this.cnpj = cnpj;
         this.conta = conta;
@@ -30,7 +32,7 @@ public class cadastroDTO {
         this.socio2 = socio2;
         this.cnpj2 = cnpj2;
         this.investimentosSelecionados = investimentosSelecionados;
-        this.produtoSelecionado = produtoSelecionado;
+        this.produtosServicosSelecionados = produtosServicosSelecionados;
         this.ratingCredito = ratingCredito;
         this.temChequeEspecial = temChequeEspecial;
         this.usuario = usuario;
@@ -119,12 +121,12 @@ public class cadastroDTO {
         this.investimentosSelecionados = investimentosSelecionados;
     }
 
-    public String getProdutoSelecionado() {
-        return produtoSelecionado;
+    public List<String> getProdutosServicosSelecionados() {
+        return produtosServicosSelecionados;
     }
 
-    public void setProdutoSelecionado(String produtoSelecionado) {
-        this.produtoSelecionado = produtoSelecionado;
+    public void setProdutosServicosSelecionados(List<String> produtosServicosSelecionados) {
+        this.produtosServicosSelecionados = produtosServicosSelecionados;
     }
 
     public String getRatingCredito() {

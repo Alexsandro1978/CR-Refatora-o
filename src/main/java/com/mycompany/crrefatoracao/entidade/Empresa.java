@@ -14,7 +14,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Entity
-@Table(name = "empresa")
+@Table(name = "Empresa")
 public class Empresa {
 
     @Id

@@ -9,7 +9,7 @@ import jakarta.persistence.Table;
 import java.util.Set;
 
 @Entity
-@Table(name = "produtosservicos")
+@Table(name = "ProdutosServicos")
 public class ProdutosServicos {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
